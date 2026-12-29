@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Migrating MySQL to PostgreSQL in Production — Mohamed Elsherif</title>
+  <meta name="description" content="A production MySQL to PostgreSQL migration with no maintenance window and no data loss: schema conversion, data verification, and the cutover." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0f16'/%3E%3Ctext x='50' y='66' font-size='44' text-anchor='middle' fill='%232dd4a7' font-family='monospace' font-weight='bold'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://elsherif007.github.io/articles/mysql-to-postgresql/" />
+  <meta property="og:url" content="https://elsherif007.github.io/articles/mysql-to-postgresql/" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=4" />
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
+  </svg>
+
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="logo" href="../index.html">
+        <span class="mark">&gt;_</span>
+        ~/mohamed<em>.elsherif</em>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#devsecops">DevSecOps</a></li>
+          <li><a href="../index.html#services">Services</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../articles.html" class="active">Articles</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="../index.html#contact">Let's talk</a>
+      <button class="burger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a class="back-link" href="../articles.html">
+          <svg><use href="#i-arrow-left"/></svg>
+          ~/ all articles
+        </a>
+        <span class="section-eyebrow">// postgresql · databases · migration</span>
+        <h1 class="page-title">Migrating MySQL to PostgreSQL in Production</h1>
+        <div class="page-meta">
+          <span>Jul 12, 2026</span><span class="dot">•</span>
+          <span>10 min read</span><span class="dot">•</span>
+          <span>Mohamed Elsherif</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-layout">
+      <div class="container">
+        <article class="prose">
+
+          <p>
+            "We'll just dump it and restore it" is how database migrations start, and
+            almost never how they finish. This is the story of moving a live production
+            database from MySQL to PostgreSQL — <strong>no maintenance window, no data loss,
+            and a rollback path until the very last moment</strong>. The engine swap was the
+            easy part; everything around it was the actual work.
+          </p>
+
+          <h2><span class="hash">01</span> Why move at all</h2>
+          <p>
+            PostgreSQL gave us things MySQL couldn't match at the time: richer types
+            (<code>jsonb</code>, arrays, ranges), saner handling of concurrent DDL, transactional
+            schema changes, and better behavior under complex analytical queries. The
+            application team also wanted <code>UPSERT</code> semantics and partial indexes, which
+            changed how several hot paths were designed.
+          </p>
+          <p>
+            But the honest driver was operational: one engine for everything — primary
+            workload, reporting, and the tooling ecosystem around it. Fewer dialects to
+            reason about at 3 AM.
+          </p>
+
+          <h2><span class="hash">02</span> The strategy: phases, not a big bang</h2>
+          <ul>
+            <li><strong>Phase 1 — Schema conversion.</strong> Translate DDL, map types, fix SQL dialect issues in app queries.</li>
+            <li><strong>Phase 2 — Shadow data.</strong> Initial bulk copy into PostgreSQL, then continuous catch-up until lag ≈ zero.</li>
+            <li><strong>Phase 3 — Shadow reads.</strong> App reads a small % of traffic from PostgreSQL and compares results.</li>
+            <li><strong>Phase 4 — Cutover.</strong> Flip writes, keep MySQL read-only as a hot fallback for a week.</li>
+          </ul>
+          <blockquote>
+            <p>The migration isn't "move the data." It's "prove, continuously, that the new database answers identically — until switching is boring."</p>
+          </blockquote>
+
+          <h2><span class="hash">03</span> Schema conversion gotchas</h2>
+          <p>
+            Tools like <code>pgloader</code> handle the bulk of the mechanical translation, but I
+            reviewed every table manually afterward. The traps that actually bit us:
+          </p>
+          <ul>
+            <li><code>AUTO_INCREMENT</code> → <code>GENERATED ALWAYS AS IDENTITY</code> — don't use bare <code>serial</code>; identity columns behave better with permissions and ownership.</li>
+            <li><code>tinyint(1)</code> used as boolean → real <code>boolean</code>. Every ORM mapping needed a pass.</li>
+            <li>MySQL's case-insensitive collation vs. PostgreSQL's case-sensitive comparison — every <code>WHERE email = ...</code> needed citext or a lower-index.</li>
+            <li><code>DATETIME</code> vs <code>TIMESTAMPTZ</code>: we standardized on <code>timestamptz</code> and fixed every app that stored local times.</li>
+            <li>Backticks, <code>LIMIT x, y</code>, and <code>ON DUPLICATE KEY UPDATE</code> in queries — all re-written (the last one becomes the vastly nicer <code>INSERT ... ON CONFLICT</code>).</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-head"><span>example: the one query everyone has</span><span class="lang">sql</span></div>
+            <pre><span class="cm">-- MySQL</span>
+<span class="kw">INSERT INTO</span> jobs (ref, status) <span class="kw">VALUES</span> (<span class="st">'A-101'</span>, <span class="st">'queued'</span>)
+<span class="kw">ON DUPLICATE KEY UPDATE</span> status = <span class="st">'queued'</span>;
+
+<span class="cm">-- PostgreSQL</span>
+<span class="kw">INSERT INTO</span> jobs (ref, status) <span class="kw">VALUES</span> (<span class="st">'A-101'</span>, <span class="st">'queued'</span>)
+<span class="kw">ON CONFLICT</span> (ref) <span class="kw">DO UPDATE</span> <span class="kw">SET</span> status = <span class="kw">EXCLUDED</span>.status;</pre>
+          </div>
+
+          <h2><span class="hash">04</span> Moving the data without stopping the world</h2>
+          <p>
+            We did an initial bulk load with PostgreSQL in a faster config (no synchronous
+            commit, relaxed durability — acceptable for a replica-to-be, since the source of
+            truth was still MySQL), then caught up changes incrementally until replication
+            lag measured in seconds. If you have CDC tooling available, use it; if not, a
+            disciplined "changes-since watermark" job on <code>updated_at</code>-style columns plus a
+            final reconciliation pass covers most workloads that aren't write-torrents.
+          </p>
+          <p>
+            The bulk load itself is where planning pays off: drop indexes, load with
+            <code>COPY</code> (never row-by-row inserts), then build indexes with
+            <code>CREATE INDEX CONCURRENTLY</code> afterward. A load that would have taken hours of
+            churning with indexes on finished in a fraction of the time.
+          </p>
+
+          <h2><span class="hash">05</span> Verification — trust nothing, check everything</h2>
+          <p>
+            Before any read traffic touched PostgreSQL, both databases had to agree. Row
+            counts per table were the smoke test; checksums were the real test:
+          </p>
+
+          <div class="code-block">
+            <div class="code-head"><span>verification query (run on both, compare)</span><span class="lang">sql</span></div>
+            <pre><span class="kw">SELECT</span>
+  <span class="fn">count</span>(*),
+  <span class="fn">sum</span>(id),
+  <span class="fn">sum</span>(amount_cents),
+  <span class="fn">md5</span>(<span class="fn">string_agg</span>(id::text || amount_cents::text, <span class="st">','</span> <span class="kw">ORDER BY</span> id))
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> created_at &lt; :cutoff;  <span class="cm"># freeze at a watermark on both sides</span></pre>
+          </div>
+
+          <p>
+            Then we moved to shadow reads: the application served 1% of real reads from
+            PostgreSQL, logged any mismatch (not to users — to us), and ramped slowly to
+            100%. Datadog dashboards tracked read latency on both engines side by side, so
+            performance regressions surfaced before cutover, not after.
+          </p>
+
+          <h2><span class="hash">06</span> Cutover and the safety net</h2>
+          <p>
+            The final switch was deliberately anticlimactic: writes flipped via a single
+            connection-string change behind a feature flag, MySQL was set
+            <code>READ ONLY</code>, and we watched error rates and replication lag on dashboards.
+            The MySQL instance stayed warm and read-only for a week — the rollback plan was
+            "flip the flag back," and I slept better knowing it existed.
+          </p>
+
+          <h2><span class="hash">07</span> Lessons I'd keep</h2>
+          <ul>
+            <li>Spend most of your time on verification tooling, not the data move itself.</li>
+            <li>Collation and time-zone differences cause more bugs than performance does.</li>
+            <li>Freeze the comparison at watermarks — comparing two moving databases will lie to you.</li>
+            <li>Keep the old engine read-only for a week. Rollback you've tested is a plan; anything else is hope.</li>
+          </ul>
+
+          <nav class="article-nav">
+            <a class="prev" href="zero-downtime-kubernetes.html">
+              <span class="dir">← Previous</span>
+              <span class="ttl">Zero-Downtime .NET Deployments on Kubernetes</span>
+            </a>
+            <a class="next" href="../articles.html">
+              <span class="dir">Back to list →</span>
+              <span class="ttl">All articles</span>
+            </a>
+          </nav>
+
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono">© <span data-year>2026</span> Mohamed Elsherif — built with plain HTML/CSS/JS, deployed anywhere.</span>
+      <div class="socials">
+        <a href="https://github.com/Elsherif007" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/mhmd-elsherif" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:melsherif695@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+        <a href="../articles.html" aria-label="Articles"><svg><use href="#i-rss"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=4"></script>
+</body>
+</html>

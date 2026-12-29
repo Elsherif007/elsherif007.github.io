@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add("js");</script>
+  <title>Mohamed Elsherif — Lead DevSecOps Engineer</title>
+  <meta name="description" content="Portfolio of Mohamed Elsherif — Lead DevSecOps Engineer. I make security part of your pipeline: SAST/DAST gates, container scanning, secrets management, Wazuh SIEM and ISO 27001 — on Kubernetes, GitLab CI/CD and cloud." />
+  <meta property="og:title" content="Mohamed Elsherif — Lead DevSecOps Engineer" />
+  <meta property="og:description" content="12 years across infrastructure, network security and compliance. DevSecOps as a service: security that ships with every release, on HA Kubernetes and zero-trust cloud." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0f16'/%3E%3Ctext x='50' y='66' font-size='44' text-anchor='middle' fill='%232dd4a7' font-family='monospace' font-weight='bold'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://elsherif007.github.io/" />
+  <meta property="og:url" content="https://elsherif007.github.io/" />
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mohamed Elsherif",
+    "jobTitle": "Lead DevSecOps Engineer",
+    "email": "mailto:melsherif695@gmail.com",
+    "sameAs": ["https://www.linkedin.com/in/mhmd-elsherif"],
+    "knowsAbout": ["DevSecOps", "Kubernetes", "Terraform", "GitLab CI/CD", "ISO 27001", "Wazuh SIEM", "Linux", "AWS", "PostgreSQL", "ArgoCD", "Network Security"]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Inline icon set (lucide-style strokes) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
+  </svg>
+
+  <!-- ================= NAV ================= -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="logo" href="index.html">
+        <span class="mark">&gt;_</span>
+        ~/mohamed<em>.elsherif</em>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#devsecops">DevSecOps</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="#contact">Let's talk</a>
+      <button class="burger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="availability"><span class="pulse"></span> Available for new projects</span>
+          <span class="eyebrow">// devsecops · pipelines · infrastructure security</span>
+          <h1 class="hero-name">Mohamed Elsherif</h1>
+          <div class="hero-role">Lead DevSecOps Engineer</div>
+          <p class="hero-tagline">
+            12 years across infrastructure, network security and compliance. I help companies
+            make security part of the pipeline — so vulnerabilities are caught in
+            <strong>minutes, not in a pentest report weeks later</strong> — while running
+            production on <strong>HA Kubernetes</strong>, <strong>zero-trust cloud</strong>,
+            and CI/CD that ships with zero downtime.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#contact">
+              Book a free DevSecOps consultation
+              <svg><use href="#i-arrow-right"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#devsecops">
+              See how it works
+            </a>
+          </div>
+          <div class="hero-facts">
+            <span class="fact"><b>ISO 27001</b> Lead Implementer</span>
+            <span class="fact"><b>12 yrs</b> infra · security · compliance</span>
+            <span class="fact"><b>AR / EN</b> bilingual</span>
+          </div>
+        </div>
+
+        <div class="terminal" aria-hidden="true">
+          <div class="terminal-bar">
+            <div class="terminal-dots"><span></span><span></span><span></span></div>
+            <span class="terminal-title">mohamed@ops — zsh</span>
+          </div>
+          <div class="terminal-body" id="terminal-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUST STATS (real numbers) ================= -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="stats-bar">
+          <div class="stat-item reveal" data-delay="1">
+            <span class="num">12+</span>
+            <span class="lbl">years in infra, security &amp; compliance</span>
+          </div>
+          <div class="stat-item reveal" data-delay="2">
+            <span class="num">&gt;40%</span>
+            <span class="lbl">cloud cost reduction delivered (GCP)</span>
+          </div>
+          <div class="stat-item reveal" data-delay="3">
+            <span class="num">35 TB</span>
+            <span class="lbl">production NFS storage designed &amp; run</span>
+          </div>
+          <div class="stat-item reveal" data-delay="4">
+            <span class="num">2 DCs</span>
+            <span class="lbl">with DR replication, 150–200 GB/day</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CORE STACK ================= -->
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">// core stack</span>
+          <h2 class="section-title">The tools I bet production on</h2>
+          <p class="section-sub">The backbone of my day-to-day — everything else in the matrix below builds on these six.</p>
+        </div>
+        <div class="core-grid">
+          <div class="core-card c-sec reveal" data-delay="1">
+            <div class="core-badge">SEC</div>
+            <div>
+              <div class="core-name">DevSecOps</div>
+              <p class="core-desc">SAST/DAST, container image scanning, secrets management and Wazuh SIEM — woven into every pipeline as mandatory gates.</p>
+            </div>
+          </div>
+          <div class="core-card c-k8s reveal" data-delay="2">
+            <div class="core-badge">K8s</div>
+            <div>
+              <div class="core-name">Kubernetes</div>
+              <p class="core-desc">HA clusters with kubeadm, GitOps with ArgoCD, Helm charts, probes &amp; preStop hooks for zero-downtime releases.</p>
+            </div>
+          </div>
+          <div class="core-card c-gl reveal" data-delay="3">
+            <div class="core-badge">CI</div>
+            <div>
+              <div class="core-name">GitLab CI/CD</div>
+              <p class="core-desc">Self-managed GitLab (upgraded 17 → 18) with pipelines that take code from build → test → scan → deploy.</p>
+            </div>
+          </div>
+          <div class="core-card c-tf reveal" data-delay="1">
+            <div class="core-badge">TF</div>
+            <div>
+              <div class="core-name">Terraform</div>
+              <p class="core-desc">Infrastructure as Code on AWS, Hetzner and on-prem — reproducible, reviewable, reversible environments.</p>
+            </div>
+          </div>
+          <div class="core-card c-linux reveal" data-delay="2">
+            <div class="core-badge">LX</div>
+            <div>
+              <div class="core-name">Linux</div>
+              <p class="core-desc">Ubuntu/Debian &amp; CentOS/RHEL administration, hardening, performance tuning, and deep troubleshooting.</p>
+            </div>
+          </div>
+          <div class="core-card c-aws reveal" data-delay="3">
+            <div class="core-badge">AWS</div>
+            <div>
+              <div class="core-name">Amazon Web Services</div>
+              <p class="core-desc">VPC design, EC2 fleets, and GPU instances for ML and high-performance workloads.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">// services</span>
+          <h2 class="section-title">What I can do for you</h2>
+          <p class="section-sub">Outcome-first engagements — every service ships with documentation, handover, and a rollback plan. No black boxes.</p>
+        </div>
+        <div class="services-grid">
+
+          <div class="service-card service-card--flagship reveal" data-delay="1">
+            <div class="service-head">
+              <div class="service-icon"><svg><use href="#i-shield"/></svg></div>
+              <h3>DevSecOps as a Service</h3>
+              <span class="service-pill service-pill--hot">Flagship service</span>
+            </div>
+            <p>Security that ships with every release. I turn your pipeline into a security control: every commit tested, every image scanned, every deployment leaving audit-ready evidence — without slowing your developers down. Built on the pipeline I run in production today.</p>
+            <ul class="service-list service-list--cols">
+              <li>SAST / DAST / dependency &amp; container scanning gates</li>
+              <li>Secrets management &amp; privileged access (PAM)</li>
+              <li>Hardened, minimal container images</li>
+              <li>Wazuh SIEM &amp; EDR rollout and tuning</li>
+              <li>ISO 27001 readiness — with evidence from the pipeline</li>
+              <li>Blameless incident reviews &amp; security runbooks</li>
+            </ul>
+          </div>
+
+          <div class="service-card reveal" data-delay="1">
+            <div class="service-head">
+              <div class="service-icon"><svg><use href="#i-cloud"/></svg></div>
+              <h3>Infrastructure &amp; Cloud</h3>
+            </div>
+            <p>Design and build production infrastructure on AWS, Hetzner, on-prem, or hybrid — sized for your real load, not vendor slides.</p>
+            <ul class="service-list">
+              <li>Architecture design &amp; review</li>
+              <li>Everything as code (Terraform, Ansible)</li>
+              <li>High availability &amp; disaster recovery</li>
+              <li>Cost &amp; capacity optimization</li>
+            </ul>
+          </div>
+
+          <div class="service-card reveal" data-delay="2">
+            <div class="service-head">
+              <div class="service-icon"><svg><use href="#i-package"/></svg></div>
+              <h3>Kubernetes &amp; Containers</h3>
+            </div>
+            <p>From first cluster to fleet operations — including GPU workloads for ML teams and zero-downtime release patterns.</p>
+            <ul class="service-list">
+              <li>HA cluster setup &amp; upgrades (kubeadm, Talos)</li>
+              <li>GitOps with ArgoCD, Helm &amp; Helmfile</li>
+              <li>Zero-downtime deployment patterns</li>
+              <li>GPU tenancy with NVIDIA MIG</li>
+            </ul>
+          </div>
+
+          <div class="service-card reveal" data-delay="3">
+            <div class="service-head">
+              <div class="service-icon"><svg><use href="#i-branch"/></svg></div>
+              <h3>CI/CD &amp; Automation</h3>
+            </div>
+            <p>Pipelines that take code from commit to production safely — so releases become boring and frequent.</p>
+            <ul class="service-list">
+              <li>Self-managed GitLab setup &amp; upgrades</li>
+              <li>Release automation &amp; rollback</li>
+              <li>Scripted ops (Bash / Python / PowerShell)</li>
+              <li>Runbooks &amp; scheduled jobs</li>
+            </ul>
+          </div>
+
+          <div class="service-card reveal" data-delay="1">
+            <div class="service-head">
+              <div class="service-icon"><svg><use href="#i-activity"/></svg></div>
+              <h3>Security Operations &amp; Endpoint</h3>
+            </div>
+            <p>Detection and hardening after deploy — the SIEM, endpoint and identity controls that catch what gets through.</p>
+            <ul class="service-list">
+              <li>Wazuh SIEM design, rollout &amp; rule tuning</li>
+              <li>EDR evaluation &amp; rollout</li>
+              <li>Microsoft 365 / Intune / AppLocker hardening</li>
+              <li>Threat-intel evidence &amp; incident response</li>
+            </ul>
+          </div>
+
+          <div class="service-card reveal" data-delay="2">
+            <div class="service-head">
+              <div class="service-icon"><svg><use href="#i-database"/></svg></div>
+              <h3>Databases &amp; Migrations</h3>
+            </div>
+            <p>Move databases or rescue them — without maintenance windows, data loss, or sleepless nights for your team.</p>
+            <ul class="service-list">
+              <li>MySQL → PostgreSQL migrations</li>
+              <li>Replication, PITR &amp; backup strategies</li>
+              <li>Performance tuning (pg_stat_statements)</li>
+              <li>Storage &amp; NAS architecture</li>
+            </ul>
+          </div>
+
+          <div class="service-card reveal" data-delay="3">
+            <div class="service-head">
+              <div class="service-icon"><svg><use href="#i-search"/></svg></div>
+              <h3>Monitoring &amp; Reliability</h3>
+            </div>
+            <p>Know about problems before your customers do — and fix root causes, not symptoms.</p>
+            <ul class="service-list">
+              <li>Datadog setup (APM, profiling, CI visibility)</li>
+              <li>Alerting that doesn't cry wolf</li>
+              <li>Incident response &amp; root-cause analysis</li>
+              <li>DR capacity planning with the math to back it</li>
+            </ul>
+          </div>
+
+          <div class="service-card service-card--wide reveal" data-delay="1">
+            <div class="service-head">
+              <div class="service-icon"><svg><use href="#i-award"/></svg></div>
+              <h3>Fractional Head of Infrastructure &amp; Security</h3>
+              <span class="service-pill">For scale-ups that need leadership, not just hands</span>
+            </div>
+            <p>I've built and led this function from zero. Strategy and roadmaps, hiring, vendor accountability, risk reporting to executives, and ISO 27001 program ownership — part-time, without the full-time executive price tag.</p>
+            <ul class="service-list service-list--cols">
+              <li>Infrastructure &amp; security roadmap</li>
+              <li>Hiring, onboarding &amp; mentoring engineers</li>
+              <li>Vendor &amp; provider accountability, with evidence</li>
+              <li>Executive-level risk &amp; cost reporting</li>
+              <li>ISO 27001 program ownership</li>
+              <li>Blameless incident reviews</li>
+            </ul>
+          </div>
+
+        </div>
+        <div class="service-cta reveal">
+          <a class="btn btn-primary" href="#contact">
+            Discuss your project
+            <svg><use href="#i-arrow-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEVSECOPS AS A SERVICE ================= -->
+    <section class="section" id="devsecops">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">// devsecops as a service</span>
+          <h2 class="section-title">Security that ships with every release</h2>
+          <p class="section-sub">Annual pentests find last year's problems. I wire security into your pipeline so every commit is tested, every image is scanned, and every deployment leaves audit-ready evidence.</p>
+        </div>
+
+        <div class="pipeline reveal" role="img" aria-label="Pipeline stages: commit, SAST, secret detection, build, image scan, DAST, deploy, runtime monitoring">
+          <div class="pipe-stage"><span class="pipe-num">01</span><span class="pipe-name">Commit</span><span class="pipe-tool">git push</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-stage sec"><span class="pipe-num">02</span><span class="pipe-name">SAST</span><span class="pipe-tool">Semgrep</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-stage sec"><span class="pipe-num">03</span><span class="pipe-name">Secrets</span><span class="pipe-tool">GitLab detection</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-stage"><span class="pipe-num">04</span><span class="pipe-name">Build</span><span class="pipe-tool">SHA-tagged image</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-stage sec"><span class="pipe-num">05</span><span class="pipe-name">Image scan</span><span class="pipe-tool">Trivy</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-stage sec"><span class="pipe-num">06</span><span class="pipe-name">DAST</span><span class="pipe-tool">OWASP ZAP · staging</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-stage"><span class="pipe-num">07</span><span class="pipe-name">Deploy</span><span class="pipe-tool">GitLab CI → ArgoCD</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-stage sec"><span class="pipe-num">08</span><span class="pipe-name">Runtime</span><span class="pipe-tool">Wazuh SIEM · EDR</span></div>
+        </div>
+        <p class="pipe-legend reveal"><i></i> Security gates — they block the release only on real, actionable findings.</p>
+
+        <div class="services-grid">
+          <div class="service-card reveal" data-delay="1">
+            <div class="service-head">
+              <div class="service-icon"><svg><use href="#i-shield"/></svg></div>
+              <h3>Pipeline security gates</h3>
+            </div>
+            <p>Security as a mandatory stage, not a review afterwards. Feedback lands in minutes, on the commit that caused it.</p>
+            <ul class="service-list">
+              <li>SAST (Semgrep) with readable, tuned rules</li>
+              <li>DAST (OWASP ZAP) against staging</li>
+              <li>Dependency &amp; container image scanning (Trivy)</li>
+              <li>Secret detection on every push</li>
+            </ul>
+          </div>
+
+          <div class="service-card reveal" data-delay="2">
+            <div class="service-head">
+              <div class="service-icon"><svg><use href="#i-key"/></svg></div>
+              <h3>Secrets &amp; access</h3>
+            </div>
+            <p>Credentials out of code, images and logs — and least privilege everywhere they're used.</p>
+            <ul class="service-list">
+              <li>Secrets management (masked, protected CI variables)</li>
+              <li>Privileged access management (PAM) policy</li>
+              <li>RBAC reviews for clusters and databases</li>
+              <li>TLS certificate &amp; key governance</li>
+            </ul>
+          </div>
+
+          <div class="service-card reveal" data-delay="3">
+            <div class="service-head">
+              <div class="service-icon"><svg><use href="#i-award"/></svg></div>
+              <h3>Compliance &amp; runtime</h3>
+            </div>
+            <p>Evidence by default, detection after deploy — the parts auditors and on-call engineers actually need.</p>
+            <ul class="service-list">
+              <li>ISO 27001 readiness &amp; audit evidence</li>
+              <li>Wazuh SIEM &amp; EDR rollout and tuning</li>
+              <li>Threat-intel collection from your own stack</li>
+              <li>Incident response &amp; blameless reviews</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="dso-outcomes">
+          <div class="outcome reveal" data-delay="1">
+            <b>Minutes, not weeks</b>
+            <p>Findings land on the commit that caused them, with the author and context attached — not in a quarterly PDF.</p>
+          </div>
+          <div class="outcome reveal" data-delay="2">
+            <b>Scanned = deployed</b>
+            <p>One SHA-tagged artifact, vetted end to end. The image you scanned is exactly the image that runs.</p>
+          </div>
+          <div class="outcome reveal" data-delay="3">
+            <b>Audit-ready by default</b>
+            <p>Pipeline reports double as compliance evidence — ISO 27001 controls without the spreadsheet scramble.</p>
+          </div>
+        </div>
+
+        <div class="service-cta reveal">
+          <a class="btn btn-primary" href="#contact">
+            Get a free DevSecOps assessment
+            <svg><use href="#i-arrow-right"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="articles/devsecops-gitlab-pipeline.html" style="margin-left: 12px;">
+            Read the pipeline article
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">// how we'll work</span>
+          <h2 class="section-title">A process with zero surprises</h2>
+          <p class="section-sub">You'll always know what's happening, what it costs, and what happens next.</p>
+        </div>
+        <div class="process-grid">
+          <div class="step reveal" data-delay="1">
+            <span class="step-num">01</span>
+            <h3>Discovery call</h3>
+            <p>A free 30-minute call about your goals, constraints, and current pain. No sales pitch — if I'm not the right fit, I'll tell you who is.</p>
+            <span class="step-tag">~30 min · free</span>
+          </div>
+          <div class="step reveal" data-delay="2">
+            <span class="step-num">02</span>
+            <h3>Proposal &amp; plan</h3>
+            <p>A clear scope with milestones, timeline, and fixed pricing. Success criteria defined up front, in writing.</p>
+            <span class="step-tag">within a few days</span>
+          </div>
+          <div class="step reveal" data-delay="3">
+            <span class="step-num">03</span>
+            <h3>Build &amp; migrate</h3>
+            <p>Regular demos at every milestone. Changes are reviewed and reversible — zero-downtime is the default, not the upgrade.</p>
+            <span class="step-tag">weekly demos</span>
+          </div>
+          <div class="step reveal" data-delay="4">
+            <span class="step-num">04</span>
+            <h3>Handover &amp; support</h3>
+            <p>Full documentation, runbooks, and a knowledge transfer session. Optional ongoing retainer if you want me on call.</p>
+            <span class="step-tag">docs included, always</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <span class="section-eyebrow">// about me</span>
+          <h2 class="section-title">Infrastructure is solved by people, then by tools</h2>
+          <p>
+            I'm a Lead DevSecOps Engineer with <strong>12 years</strong> across infrastructure,
+            network security, and compliance. At Vlens — a digital-identity / eKYC company
+            operating under financial-regulator scrutiny — I <strong>built the DevOps and security
+            function from zero</strong>: GitLab CI/CD with mandatory SAST/DAST gates, HA Kubernetes,
+            Datadog and Wazuh SIEM, FortiGate and F5 network security, and our
+            <strong>ISO 27001</strong> program. Then I hired and mentored the team that runs it with me.
+            Alongside Vlens, I take on selected consulting work — currently the SafaSoft
+            production platform on Hetzner Cloud.
+          </p>
+          <p>
+            I care about the unglamorous parts that make systems boring in the best way:
+            security gates that block real findings without slowing developers down, high
+            availability, tested backups, and incident reviews that fix causes, not people.
+          </p>
+          <p>
+            Before that, a decade building and securing production infrastructure and leading
+            IT teams at Eye. I started in network security and spent time in web and UX —
+            and it still shows: I write documentation people actually read, design workflows
+            that make sense, and communicate clearly in <strong>Arabic and English</strong>.
+          </p>
+        </div>
+        <div class="about-side">
+          <div class="about-stat reveal" data-delay="1">
+            <div class="ico"><svg><use href="#i-award"/></svg></div>
+            <div>
+              <h4>ISO 27001 Lead Implementer</h4>
+              <p>Compliance programs &amp; security workflow design that fit real teams.</p>
+            </div>
+          </div>
+          <div class="about-stat reveal" data-delay="2">
+            <div class="ico"><svg><use href="#i-briefcase"/></svg></div>
+            <div>
+              <h4>Team builder &amp; mentor</h4>
+              <p>Wrote the JDs, ran the interview loop, hired and mentored DevOps and InfoSec engineers.</p>
+            </div>
+          </div>
+          <div class="about-stat reveal" data-delay="3">
+            <div class="ico"><svg><use href="#i-shield"/></svg></div>
+            <div>
+              <h4>Authorized penetration tester</h4>
+              <p>API &amp; web security testing, bug bounty methodology, vulnerability assessment.</p>
+            </div>
+          </div>
+          <div class="about-stat reveal" data-delay="4">
+            <div class="ico"><svg><use href="#i-globe"/></svg></div>
+            <div>
+              <h4>Arabic / English</h4>
+              <p>Cross-team communication, mentoring, and executive-level reporting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">// full skill matrix</span>
+          <h2 class="section-title">Everything in the toolbox</h2>
+          <p class="section-sub">Eleven domains, one goal: infrastructure that is automated, observable, and secure by default.</p>
+        </div>
+        <div class="skills-grid">
+
+          <div class="skill-cat reveal" data-delay="1">
+            <div class="skill-cat-head">
+              <div class="skill-icon"><svg><use href="#i-shield"/></svg></div>
+              <div>
+                <h3>DevSecOps &amp; Offensive Security</h3>
+                <span class="cat-note">shift everything left</span>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip featured">DevSecOps</span>
+              <span class="chip">SAST / DAST / Image Scanning</span>
+              <span class="chip">Secrets Management</span>
+              <span class="chip">Authorized Penetration Testing</span>
+              <span class="chip">Bug Bounty Methodology</span>
+              <span class="chip">SQLi · XSS · IDOR</span>
+              <span class="chip">AI-assisted Security Testing</span>
+              <span class="chip">WAF Hardening · VA</span><span class="chip">Nessus · Acunetix · Metasploit</span><span class="chip">DLP</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-delay="2">
+            <div class="skill-cat-head">
+              <div class="skill-icon"><svg><use href="#i-activity"/></svg></div>
+              <div>
+                <h3>Security Operations</h3>
+                <span class="cat-note">detect, respond, harden</span>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip featured">Wazuh SIEM</span>
+              <span class="chip">OpenSearch · Filebeat</span>
+              <span class="chip">EDR (Defender · Kaspersky · Intercept X)</span>
+              <span class="chip">Microsoft 365 · Intune · AppLocker</span>
+              <span class="chip">PAM (Privileged Access)</span>
+              <span class="chip">Threat Intelligence</span>
+              <span class="chip">SIEM Rule Tuning</span><span class="chip">Keycloak · OIDC / SSO</span><span class="chip">Active Directory · Group Policy</span>
+              <span class="chip">Incident Response</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-delay="1">
+            <div class="skill-cat-head">
+              <div class="skill-icon"><svg><use href="#i-package"/></svg></div>
+              <div>
+                <h3>Containers &amp; Orchestration</h3>
+                <span class="cat-note">ship it anywhere</span>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip featured">Kubernetes</span>
+              <span class="chip">kubeadm HA Control Plane</span><span class="chip">K3s</span>
+              <span class="chip">Docker &amp; Compose</span>
+              <span class="chip">Helm &amp; Helmfile</span>
+              <span class="chip featured">ArgoCD (GitOps)</span>
+              <span class="chip">Harbor Registry</span>
+              <span class="chip">Traefik · MetalLB</span>
+              <span class="chip">Weave CNI</span>
+              <span class="chip">Talos Linux</span><span class="chip">Longhorn</span>
+              <span class="chip">NVIDIA MIG / GPU Containers</span>
+              <span class="chip">Image Optimization</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-delay="2">
+            <div class="skill-cat-head">
+              <div class="skill-icon"><svg><use href="#i-branch"/></svg></div>
+              <div>
+                <h3>CI/CD &amp; Automation</h3>
+                <span class="cat-note">if it happens twice, script it</span>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip featured">GitLab CI/CD</span>
+              <span class="chip">GitLab Self-Managed (17 → 18)</span>
+              <span class="chip featured">Terraform</span>
+              <span class="chip">Ansible</span>
+              <span class="chip">Jenkins</span><span class="chip">CircleCI</span>
+              <span class="chip">cloud-init</span><span class="chip">AWS CloudFormation</span>
+              <span class="chip">Bash / Python / PowerShell</span>
+              <span class="chip">YAML Pipeline Design</span>
+              <span class="chip">.NET Deployments</span><span class="chip">Fastlane</span><span class="chip">SonarCloud</span>
+              <span class="chip">Runbooks &amp; Scheduled Jobs</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-delay="1">
+            <div class="skill-cat-head">
+              <div class="skill-icon"><svg><use href="#i-cloud"/></svg></div>
+              <div>
+                <h3>Core Infrastructure &amp; Cloud</h3>
+                <span class="cat-note">hybrid by design</span>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip">Private Cloud (OpenStack)</span>
+              <span class="chip">AWS (VPC · EC2 · GPU)</span>
+              <span class="chip">GCP (IAM · Billing · FinOps)</span>
+              <span class="chip">Hetzner Cloud</span><span class="chip">Hetzner Object Storage (S3)</span><span class="chip">GKE</span><span class="chip">Microsoft Azure</span>
+              <span class="chip">Proxmox / Vagrant</span>
+              <span class="chip">Data Center Architecture</span>
+              <span class="chip">High Availability &amp; DR</span>
+              <span class="chip">GPU Infrastructure</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-delay="2">
+            <div class="skill-cat-head">
+              <div class="skill-icon"><svg><use href="#i-terminal"/></svg></div>
+              <div>
+                <h3>Linux &amp; Systems</h3>
+                <span class="cat-note">the foundation</span>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip featured">Linux</span>
+              <span class="chip">Ubuntu / Debian</span>
+              <span class="chip">CentOS / RHEL</span>
+              <span class="chip">SSH Hardening</span><span class="chip">Windows Server</span>
+              <span class="chip">LVM · Systemd · Cron</span>
+              <span class="chip">Performance Tuning</span>
+              <span class="chip">Troubleshooting</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-delay="1">
+            <div class="skill-cat-head">
+              <div class="skill-icon"><svg><use href="#i-globe"/></svg></div>
+              <div>
+                <h3>Networking &amp; Security Infra</h3>
+                <span class="cat-note">packets &amp; policies</span>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip">FortiGate</span>
+              <span class="chip">F5 BIG-IP / WAF</span>
+              <span class="chip">Palo Alto</span>
+              <span class="chip">pfSense</span><span class="chip">Sophos Firewall</span>
+              <span class="chip">HAProxy · Keepalived / VRRP</span>
+              <span class="chip">VPNs (WireGuard · IPsec · OpenVPN)</span>
+              <span class="chip">Juniper</span>
+              <span class="chip">MPLS</span>
+              <span class="chip">DNS Management</span>
+              <span class="chip">TLS/SSL &amp; Nginx</span>
+              <span class="chip">Traffic Analysis</span><span class="chip">VLANs · IDS</span><span class="chip">Zero Trust Access</span><span class="chip">PKI</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-delay="2">
+            <div class="skill-cat-head">
+              <div class="skill-icon"><svg><use href="#i-drive"/></svg></div>
+              <div>
+                <h3>Storage &amp; Data</h3>
+                <span class="cat-note">backups or it didn't happen</span>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip">NFS (35 TB production)</span>
+              <span class="chip">NFS Replication</span>
+              <span class="chip">DRBD</span>
+              <span class="chip">LVM</span>
+              <span class="chip">Rsync Backup &amp; Sync</span>
+              <span class="chip">Snapshots &amp; PITR</span>
+              <span class="chip">NAS Architecture</span><span class="chip">RustFS (S3-compatible)</span><span class="chip">Object Storage Tiering (ILM)</span>
+              <span class="chip">Backup / DR Strategies</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-delay="1">
+            <div class="skill-cat-head">
+              <div class="skill-icon"><svg><use href="#i-activity"/></svg></div>
+              <div>
+                <h3>Monitoring &amp; Observability</h3>
+                <span class="cat-note">know before users do</span>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip featured">Datadog (APM · Profiling · CI)</span>
+              <span class="chip">Alert Design</span>
+              <span class="chip">Custom Python Alerting</span><span class="chip">Elastic Stack (Elasticsearch · Kibana · APM)</span><span class="chip">Prometheus · Grafana</span>
+              <span class="chip">Availability Investigation</span>
+              <span class="chip">Performance Analysis</span>
+              <span class="chip">Capacity Planning</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-delay="2">
+            <div class="skill-cat-head">
+              <div class="skill-icon"><svg><use href="#i-database"/></svg></div>
+              <div>
+                <h3>Databases</h3>
+                <span class="cat-note">data deserves care</span>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip featured">PostgreSQL 17</span>
+              <span class="chip">Streaming Replication · Slots</span>
+              <span class="chip">PITR · pg_basebackup</span>
+              <span class="chip">pg_stat_statements</span>
+              <span class="chip">Column-level RBAC</span>
+              <span class="chip">MySQL Administration</span><span class="chip">MariaDB (Galera)</span><span class="chip">MongoDB</span><span class="chip">Redis · RabbitMQ</span>
+              <span class="chip">SQL Server</span>
+              <span class="chip">SQL Querying</span>
+              <span class="chip">Production Migrations</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-delay="1">
+            <div class="skill-cat-head">
+              <div class="skill-icon"><svg><use href="#i-briefcase"/></svg></div>
+              <div>
+                <h3>Leadership &amp; Professional</h3>
+                <span class="cat-note">the human layer</span>
+              </div>
+            </div>
+            <div class="chips">
+              <span class="chip featured">Built a function from zero</span>
+              <span class="chip">Hiring &amp; Interview Loops</span>
+              <span class="chip">Team Leadership &amp; Mentoring</span>
+              <span class="chip">Technical Documentation</span>
+              <span class="chip">Root-Cause Analysis</span>
+              <span class="chip">Blameless Postmortems</span>
+              <span class="chip">Vendor Management</span>
+              <span class="chip">Cost Optimization (FinOps)</span>
+              <span class="chip">Arabic / English</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATIONS ================= -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">// credentials</span>
+          <h2 class="section-title">Certifications</h2>
+          <p class="section-sub">Only what I actually hold — with honest status. I'd rather show you real work than expired badges.</p>
+        </div>
+        <div class="certs-grid">
+          <div class="cert-card is-active reveal" data-delay="1">
+            <div class="cert-icon"><svg><use href="#i-award"/></svg></div>
+            <div>
+              <span class="cert-status status-active">Active · since 2020</span>
+              <div class="cert-issuer">ISO/IEC 27001</div>
+              <div class="cert-name">Lead Implementer</div>
+              <p class="cert-desc">Information security management systems — program design, controls, evidence, and audit readiness. I lead this program in production today.</p>
+            </div>
+          </div>
+          <div class="cert-card reveal" data-delay="2">
+            <div class="cert-icon"><svg><use href="#i-terminal"/></svg></div>
+            <div>
+              <span class="cert-status status-progress">In progress</span>
+              <div class="cert-issuer">Red Hat</div>
+              <div class="cert-name">RHCSA → RHCE</div>
+              <p class="cert-desc">Red Hat Enterprise Linux administration and engineering — formalizing a decade of hands-on RHEL/CentOS work.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cert-prior reveal" data-delay="3">
+          <span class="cert-prior-label">previously certified</span>
+          <span class="cert-prior-item"><b>CKA</b> Certified Kubernetes Administrator · Linux Foundation <span>lapsed Nov 2026</span></span>
+          <span class="cert-prior-item"><b>PCNSE</b> Palo Alto Networks Network Security Engineer</span>
+          <span class="cert-prior-item"><b>AZ-400</b> Azure DevOps Engineer Expert</span>
+          <span class="cert-prior-item"><b>AWS Cloud Practitioner</b> <span>lapsed Jun 2026</span></span>
+          <span class="cert-prior-item"><b>Google Cloud Associate</b> <span>lapsed Mar 2026</span></span>
+          <span class="cert-prior-item"><b>Cisco</b> CCNA Routing &amp; Switching · CCNA Security · CyberOps Associate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">// experience</span>
+          <h2 class="section-title">Where I've run infrastructure</h2>
+          <p class="section-sub">Twelve years, five roles — from leading an IT team to building DevOps and security functions from zero.</p>
+        </div>
+        <div class="timeline">
+
+          <div class="t-item reveal">
+            <div class="t-card">
+              <div class="t-head">
+                <div class="t-badge">VL</div>
+                <div class="t-heading">
+                  <span class="t-role">Lead DevOps &amp; Infrastructure Security Engineer</span>
+                  <div class="t-company"><b>Vlens</b> · Cairo, Egypt · digital identity &amp; eKYC</div>
+                </div>
+                <span class="t-period">Apr 2024 – Present</span>
+              </div>
+              <ul class="t-list">
+                <li>Architect and operate all company servers and on-premises <strong>HA Kubernetes clusters</strong> across multiple environments — from bare metal to cloud-native.</li>
+                <li>Built GitLab CI/CD pipelines with <strong>mandatory SAST, DAST and unit-testing gates</strong> across development teams, blocking insecure code before production.</li>
+                <li>Designed and validated a <strong>PostgreSQL disaster-recovery strategy</strong> — replication, point-in-time recovery and automated failover testing — achieving <strong>near-zero data loss</strong>; led the production MySQL → PostgreSQL migration.</li>
+                <li>Enforced Kubernetes <strong>RBAC, network policies and pod security standards</strong> for least-privilege access, and hardened Linux servers organization-wide through kernel tuning and OS-level baselines.</li>
+                <li>Deployed Datadog across all environments for <strong>APM, infrastructure monitoring and alerting</strong>, and stood up a <strong>SIEM</strong> with endpoint agents, custom detection rules and alert correlation.</li>
+                <li>Administer <strong>FortiGate, Palo Alto and F5 WAF</strong> perimeter security, Microsoft 365 tenant security (conditional access, user lifecycle), and endpoint protection (Defender, Kaspersky).</li>
+                <li>Led <strong>ISO 27001 readiness</strong> — policies, risk assessments, remediation and Annex A alignment — and defined PAM, SSH key governance and least-privilege IAM.</li>
+                <li>Recruited, onboarded and mentored a DevOps and security team, building the runbooks, documentation and knowledge-base processes behind it.</li>
+              </ul>
+              <div class="t-tags">
+                <span class="tag">Kubernetes</span><span class="tag">GitLab CI/CD</span><span class="tag">SAST / DAST</span><span class="tag">PostgreSQL</span>
+                <span class="tag">Datadog</span><span class="tag">Wazuh SIEM</span><span class="tag">FortiGate · F5 WAF</span><span class="tag">ISO 27001</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item reveal">
+            <div class="t-card">
+              <div class="t-head">
+                <div class="t-badge">SF</div>
+                <div class="t-heading">
+                  <span class="t-role">Lead DevOps Engineer <span class="t-flag">Part-time consulting</span></span>
+                  <div class="t-company"><b>SafaSoft</b> · Remote · production platform on Hetzner Cloud</div>
+                </div>
+                <span class="t-period">Oct 2026 – Present</span>
+              </div>
+              <ul class="t-list">
+                <li>Designed and delivered a production platform on <strong>Hetzner Cloud from zero</strong> — a <strong>Talos Linux Kubernetes cluster</strong> (3 control-plane + 3 workers), private network topology, load balancer, and a fully <strong>Terraform</strong>-managed lifecycle with clean destroy/reapply.</li>
+                <li>Deployed the complete platform stack: <strong>Traefik</strong> ingress with TLS, <strong>Longhorn</strong> distributed storage, 3-node <strong>RabbitMQ</strong>, Redis, MongoDB, <strong>MariaDB Galera</strong>, S3-compatible object storage with lifecycle tiering, and the <strong>Elastic stack</strong> (Elasticsearch, Kibana, APM, Filebeat) for centralized observability.</li>
+                <li>Stood up self-hosted <strong>GitLab CE</strong> with a dedicated runner and CI/CD pipelines for <strong>three backend services</strong> — container build to a private <strong>Harbor</strong> registry and automated deployment to the cluster.</li>
+                <li>Engineered the security perimeter for a region with restrictive ISP filtering: <strong>VPN-only access to every data node</strong> (OpenVPN with tls-crypt), deny-by-default firewalls and no public IPs on the data plane; <strong>Keycloak</strong> for OIDC single sign-on.</li>
+                <li>Built a layered backup system to object storage — database dumps, queue definitions, search snapshots and volume backups — with documented restore runbooks.</li>
+                <li>Led incident response for a cluster-wide storage/DNS failure: traced a blackholed default route and lost storage replicas, redesigned the Elasticsearch volume topology (<strong>3 replicas with anti-affinity</strong>), and restored service with <strong>zero application data loss</strong>.</li>
+                <li>Delivered a complete operational handover package — architecture, onboarding, operations, rebuild-from-zero (IaC), inventory and access administration — so the client team runs the platform independently.</li>
+              </ul>
+              <div class="t-tags">
+                <span class="tag">Terraform</span><span class="tag">Talos Linux</span><span class="tag">Traefik · Longhorn</span><span class="tag">Harbor</span>
+                <span class="tag">GitLab CE</span><span class="tag">Keycloak</span><span class="tag">Elastic Stack</span><span class="tag">MariaDB Galera</span><span class="tag">OpenVPN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item reveal">
+            <div class="t-card">
+              <div class="t-head">
+                <div class="t-badge">EE</div>
+                <div class="t-heading">
+                  <span class="t-role">DevOps Engineer</span>
+                  <div class="t-company"><b>Eye Egypt</b> · Cairo, Egypt</div>
+                </div>
+                <span class="t-period">2021 – Apr 2024</span>
+              </div>
+              <ul class="t-list">
+                <li>Managed Kubernetes operations on <strong>GKE and on-premises K3s</strong> across production environments.</li>
+                <li>Built GitLab CI/CD pipelines for <strong>.NET, Angular, Node.js and Flutter</strong> applications with SAST, DAST, unit testing and automated deployments — delivering RD Mobile App, NAOS, Kotobna and UdaConnect.</li>
+                <li>Implemented <strong>GitOps with ArgoCD and K3s</strong> on-premises, enabling zero-touch deployments triggered by Git events.</li>
+                <li>Optimized GCP organization structure, IAM and billing with committed-use discounts, cutting infrastructure cost by <strong>more than 40%</strong>.</li>
+                <li>Automated multi-environment provisioning with <strong>AWS CloudFormation</strong>, and integrated SonarCloud quality and security gates into CI/CD.</li>
+                <li>Managed Android and iOS release pipelines through GitLab CI/CD and <strong>Fastlane</strong> with <strong>zero failed store submissions</strong>.</li>
+              </ul>
+              <div class="t-tags">
+                <span class="tag">GKE · K3s</span><span class="tag">ArgoCD</span><span class="tag">GitLab CI/CD</span><span class="tag">Fastlane</span>
+                <span class="tag">SonarCloud</span><span class="tag">CloudFormation</span><span class="tag">GCP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item reveal">
+            <div class="t-card">
+              <div class="t-head">
+                <div class="t-badge">EE</div>
+                <div class="t-heading">
+                  <span class="t-role">Senior System Administrator &amp; Network Security Engineer</span>
+                  <div class="t-company"><b>Eye Egypt</b> · Cairo, Egypt</div>
+                </div>
+                <span class="t-period">2017 – 2021</span>
+              </div>
+              <ul class="t-list">
+                <li>Redesigned the enterprise network security architecture, improving perimeter protection and <strong>reducing unauthorized-access incidents</strong>.</li>
+                <li>Configured and managed <strong>Sophos firewalls, VLAN segmentation and IDS</strong>, plus organization-wide security policies.</li>
+                <li>Designed and deployed client-to-site <strong>VPN</strong> infrastructure for a secure remote workforce.</li>
+                <li>Administered <strong>Active Directory</strong>, group policies and role-based access control.</li>
+                <li>Identified infrastructure vulnerabilities, led remediation, and coordinated <strong>zero-disruption</strong> upgrade roadmaps.</li>
+              </ul>
+              <div class="t-tags">
+                <span class="tag">Sophos Firewall</span><span class="tag">VLAN · IDS</span><span class="tag">VPN</span>
+                <span class="tag">Active Directory</span><span class="tag">Vulnerability Management</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item reveal">
+            <div class="t-card">
+              <div class="t-head">
+                <div class="t-badge">EE</div>
+                <div class="t-heading">
+                  <span class="t-role">System Administrator</span>
+                  <div class="t-company"><b>Eye Egypt</b> · Cairo, Egypt</div>
+                </div>
+                <span class="t-period">2014 – 2017</span>
+              </div>
+              <ul class="t-list">
+                <li>Led a team of <strong>5 IT professionals</strong> across network management, systems administration and helpdesk operations.</li>
+                <li>Implemented disaster-recovery and business-continuity plans with documented <strong>RTO and RPO</strong> targets.</li>
+                <li>Managed server provisioning, patching, monitoring and lifecycle across <strong>Windows and Linux</strong> environments.</li>
+                <li>Developed and enforced IT policies and procedures aligned with operational and compliance requirements.</li>
+              </ul>
+              <div class="t-tags">
+                <span class="tag">Team Leadership</span><span class="tag">Windows Server · Linux</span>
+                <span class="tag">DR / BCP</span><span class="tag">RTO / RPO</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-item reveal">
+            <div class="t-card t-card--edu">
+              <div class="t-head">
+                <div class="t-badge">BSc</div>
+                <div class="t-heading">
+                  <span class="t-role">BSc. Electronic &amp; Communication Engineering</span>
+                  <div class="t-company"><b>Delta Academy for Engineering &amp; Technology</b> · Mansoura, Egypt</div>
+                </div>
+                <span class="t-period">2008 – 2013</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CASE STUDIES ================= -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">// selected work</span>
+          <h2 class="section-title">Real problems, real outcomes</h2>
+          <p class="section-sub">Sanitized case studies from production — the challenge, the approach, and what actually changed.</p>
+        </div>
+        <div class="cases-grid">
+
+          <article class="case-card reveal" data-delay="1">
+            <div class="a-top">
+              <span class="a-tags"><span class="tag">GitLab CI</span><span class="tag">SAST / DAST</span><span class="tag">Culture</span></span>
+              <span class="case-kicker">DevSecOps</span>
+            </div>
+            <h3 class="case-title">Made security gates the default path — and won developers over</h3>
+            <div class="case-row">
+              <span class="case-label">Challenge</span>
+              <p>SAST, DAST and unit tests became mandatory gates in GitLab CI — and some developers saw them as friction slowing them down.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-label">Approach</span>
+              <p>Paved-road engineering: feedback in minutes, merges blocked only on real findings, the math shown (minutes now vs. pentest findings weeks later) — and the tuning work absorbed first.</p>
+            </div>
+            <div class="case-row case-row--result">
+              <span class="case-label">Result</span>
+              <p>Gates became normal. Insecure code stopped reaching production.</p>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-delay="2">
+            <div class="a-top">
+              <span class="a-tags"><span class="tag">Kubernetes</span><span class="tag">GitLab CI</span><span class="tag">ISO 27001</span></span>
+              <span class="case-kicker">From zero</span>
+            </div>
+            <h3 class="case-title">Built a DevOps &amp; security function from zero</h3>
+            <div class="case-row">
+              <span class="case-label">Challenge</span>
+              <p>A digital-identity company with production workloads — but no DevOps function, no CI/CD discipline, no monitoring, and no compliance framework.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-label">Approach</span>
+              <p>Sequenced by risk: infrastructure stability first (HA Kubernetes, backups, NFS), then CI/CD with mandatory security gates, observability (Datadog + Wazuh SIEM), and ISO 27001 readiness — then hired and mentored the team to own it.</p>
+            </div>
+            <div class="case-row case-row--result">
+              <span class="case-label">Result</span>
+              <p>A production platform, a team, and a compliance posture — from solo operator to leader of a function.</p>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-delay="1">
+            <div class="a-top">
+              <span class="a-tags"><span class="tag">Wazuh</span><span class="tag">OpenSearch</span><span class="tag">Incident Response</span></span>
+              <span class="case-kicker">Incident</span>
+            </div>
+            <h3 class="case-title">Recovered a SIEM from a cascading failure</h3>
+            <div class="case-row">
+              <span class="case-label">Challenge</span>
+              <p>The company's security monitoring went dark — a full blackout, with the Wazuh SIEM unable to ingest or display anything.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-label">Approach</span>
+              <p>Traced the causal chain: disk exhaustion → internal DB write failures → OpenSearch flood-stage write lock on every index → Filebeat shard exhaustion. Then recovered in order: free disk, clear write blocks, restore the shipping registry.</p>
+            </div>
+            <div class="case-row case-row--result">
+              <span class="case-label">Result</span>
+              <p>SIEM restored the same day, a formal incident report written, and capacity alerts added on the monitoring stack itself — so it can't fail silently again.</p>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-delay="2">
+            <div class="a-top">
+              <span class="a-tags"><span class="tag">Intune</span><span class="tag">EDR</span><span class="tag">Microsoft 365</span></span>
+              <span class="case-kicker">Security ops</span>
+            </div>
+            <h3 class="case-title">Hardened an endpoint estate with policy, not tinkering</h3>
+            <div class="case-row">
+              <span class="case-label">Challenge</span>
+              <p>Sensitive files could leave the company on USB drives and via external mail; application control was ad hoc.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-label">Approach</span>
+              <p>Policy-first hardening with Microsoft Intune and AppLocker, USB copy blocked by file type through Defender and Purview, external-mail restrictions — plus an evidence-based EDR bake-off of Defender, Kaspersky and Intercept X.</p>
+            </div>
+            <div class="case-row case-row--result">
+              <span class="case-label">Result</span>
+              <p>A hardened endpoint estate enforced by policy, and a defensible EDR recommendation.</p>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-delay="1">
+            <div class="a-top">
+              <span class="a-tags"><span class="tag">Terraform</span><span class="tag">Talos Linux</span><span class="tag">OpenVPN</span></span>
+              <span class="case-kicker">Zero trust · SafaSoft</span>
+            </div>
+            <h3 class="case-title">A production cloud platform behind a zero-trust perimeter</h3>
+            <div class="case-row">
+              <span class="case-label">Challenge</span>
+              <p>SafaSoft needed a production Kubernetes platform on Hetzner Cloud — with no management plane exposed to the internet, in a region where ISP filtering breaks standard VPN tunnels.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-label">Approach</span>
+              <p>A Terraform-provisioned Talos Linux cluster on a private network. A hardened OpenVPN gateway (TLS over TCP 443 with tls-crypt) became the only administrative door; deny-by-default firewalls and no public IPs on any data node; per-user certificates for onboarding and offboarding.</p>
+            </div>
+            <div class="case-row case-row--result">
+              <span class="case-label">Result</span>
+              <p>Every internal system reachable only through the VPN, the whole environment reproducible from code — and a complete handover pack so the client team runs it independently.</p>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-delay="2">
+            <div class="a-top">
+              <span class="a-tags"><span class="tag">GCP</span><span class="tag">FinOps</span><span class="tag">IAM</span></span>
+              <span class="case-kicker">Cost</span>
+            </div>
+            <h3 class="case-title">Cut cloud infrastructure cost by more than 40%</h3>
+            <div class="case-row">
+              <span class="case-label">Challenge</span>
+              <p>Cloud spend on GCP kept growing — with no owner for the organization structure, IAM, or billing.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-label">Approach</span>
+              <p>Led a redesign of the organization structure, IAM boundaries, and billing model, then moved steady workloads to committed-use discounts.</p>
+            </div>
+            <div class="case-row case-row--result">
+              <span class="case-label">Result</span>
+              <p>More than 40% lower infrastructure cost — with cleaner access boundaries as a side effect.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">// faq</span>
+          <h2 class="section-title">Questions clients usually ask</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>We already do an annual pentest — why do we need DevSecOps? <span class="faq-icon">+</span></summary>
+            <div class="faq-body">
+              Annual pentests find last year's problems. DevSecOps tests every commit in minutes, before it ships, and leaves the evidence auditors ask for. I still recommend pentests — this just means fewer surprises in them.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Won't security gates slow our developers down? <span class="faq-icon">+</span></summary>
+            <div class="faq-body">
+              Done right, the opposite. Feedback arrives in minutes on the commit that caused it, and merges are blocked only on real, actionable findings. I absorb the tuning work first so developers see signal, not noise — and the gates become as unremarkable as a failing unit test.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you work with existing infrastructure, or only new projects? <span class="faq-icon">+</span></summary>
+            <div class="faq-body">
+              Both. Most of my work is rescuing or upgrading existing infrastructure — auditing what's there, improving it incrementally, and making sure every change is reversible. Greenfield builds are the fun exception, not the requirement.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can you really migrate our database without downtime? <span class="faq-icon">+</span></summary>
+            <div class="faq-body">
+              Yes — it's a phased approach: schema conversion, shadow data sync, verified parallel reads, and a cutover with a tested rollback path. I wrote <a href="articles/mysql-to-postgresql.html">a full article</a> about the exact method.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can you take ownership, not just execute tasks? <span class="faq-icon">+</span></summary>
+            <div class="faq-body">
+              Yes — I've built and led the function myself: strategy, hiring, vendor management, and reporting risk to executives. <a href="#services">Fractional Head of Infrastructure &amp; Security</a> is the engagement for that.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How do you price engagements? <span class="faq-icon">+</span></summary>
+            <div class="faq-body">
+              Fixed price per project once scope is agreed, or a monthly retainer for ongoing work. The discovery call and the proposal are always free — you'll never get a surprise invoice.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What are your working hours and time zone? <span class="faq-icon">+</span></summary>
+            <div class="faq-body">
+              I'm based in Egypt (GMT+2/+3) and comfortably overlap with Europe and Gulf working hours, with flexible arrangements for US-East teams. Async-first communication with regular scheduled check-ins.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you sign NDAs and work under compliance requirements? <span class="faq-icon">+</span></summary>
+            <div class="faq-body">
+              Yes to both. I'm an ISO 27001 Lead Implementer, currently working in a regulated environment under financial-regulator scrutiny, and I regularly work under confidentiality agreements — security and discretion are the job, not an add-on.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What do you need from me to get started? <span class="faq-icon">+</span></summary>
+            <div class="faq-body">
+              Just the free 30-minute discovery call. Come with your top infrastructure or pipeline pain point — that's enough to scope a first engagement.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ARTICLES ================= -->
+    <section class="section" id="articles">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">// articles</span>
+          <h2 class="section-title">Notes from production</h2>
+          <p class="section-sub">Write-ups on the problems I actually faced — and the solutions that survived contact with reality.</p>
+        </div>
+        <div class="articles-grid">
+
+          <a class="article-card reveal" data-delay="1" href="articles/devsecops-gitlab-pipeline.html">
+            <div class="a-top">
+              <span class="a-tags"><span class="tag">DevSecOps</span><span class="tag">GitLab CI</span></span>
+              <span>7 min read</span>
+            </div>
+            <h3 class="a-title">A Practical DevSecOps Pipeline with Self-Hosted GitLab</h3>
+            <p class="a-excerpt">SAST, DAST, image scanning, and secrets management — wired into CI so security findings block releases, not postmortems.</p>
+            <span class="a-link">Read article <svg><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="article-card reveal" data-delay="2" href="articles/zero-downtime-kubernetes.html">
+            <div class="a-top">
+              <span class="a-tags"><span class="tag">Kubernetes</span><span class="tag">DevOps</span></span>
+              <span>8 min read</span>
+            </div>
+            <h3 class="a-title">Zero-Downtime .NET Deployments on Kubernetes</h3>
+            <p class="a-excerpt">Rolling updates alone don't guarantee zero downtime. The real work is in probes, preStop hooks, and graceful shutdown — here's the full pattern.</p>
+            <span class="a-link">Read article <svg><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="article-card reveal" data-delay="3" href="articles/mysql-to-postgresql.html">
+            <div class="a-top">
+              <span class="a-tags"><span class="tag">PostgreSQL</span><span class="tag">Databases</span></span>
+              <span>10 min read</span>
+            </div>
+            <h3 class="a-title">Migrating MySQL to PostgreSQL in Production</h3>
+            <p class="a-excerpt">A production migration with no maintenance window and no data loss: schema conversion, dual-write verification, and the cutover moment.</p>
+            <span class="a-link">Read article <svg><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+        </div>
+        <div class="section-more reveal">
+          <a class="btn btn-ghost" href="articles.html">
+            <svg><use href="#i-rss"/></svg>
+            All articles
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <h2>Let's make security the easiest path for your team</h2>
+          <p>
+            Book a free 30-minute DevSecOps consultation. Bring your biggest pipeline,
+            security, or infrastructure headache — you'll leave with a clear picture of
+            what's possible, whether we work together or not.
+          </p>
+          <div class="contact-ctas">
+            <a class="btn btn-primary" href="mailto:melsherif695@gmail.com">
+              <svg><use href="#i-mail"/></svg>
+              Book a free consultation
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/Elsherif007" target="_blank" rel="noopener">
+              <svg><use href="#i-github"/></svg>
+              GitHub
+            </a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/mhmd-elsherif" target="_blank" rel="noopener">
+              <svg><use href="#i-linkedin"/></svg>
+              LinkedIn
+            </a>
+          </div>
+          <div class="engagement-row">
+            <span class="engagement"><b>DevSecOps assessment</b> · 1–2 weeks</span>
+            <span class="engagement"><b>One-off projects</b> · fixed price</span>
+            <span class="engagement"><b>Ongoing retainers</b> · monthly</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono">© <span data-year>2026</span> Mohamed Elsherif — built with plain HTML/CSS/JS, hosted on GitHub Pages.</span>
+      <div class="socials">
+        <a href="https://github.com/Elsherif007" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/mhmd-elsherif" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:melsherif695@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+        <a href="articles.html" aria-label="Articles"><svg><use href="#i-rss"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=4"></script>
+</body>
+</html>

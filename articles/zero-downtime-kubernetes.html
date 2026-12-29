@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Downtime .NET Deployments on Kubernetes — Mohamed Elsherif</title>
+  <meta name="description" content="Rolling updates alone don't guarantee zero downtime. The full pattern: probes, preStop hooks, and graceful shutdown for .NET on Kubernetes." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0f16'/%3E%3Ctext x='50' y='66' font-size='44' text-anchor='middle' fill='%232dd4a7' font-family='monospace' font-weight='bold'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://elsherif007.github.io/articles/zero-downtime-kubernetes/" />
+  <meta property="og:url" content="https://elsherif007.github.io/articles/zero-downtime-kubernetes/" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=4" />
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
+  </svg>
+
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="logo" href="../index.html">
+        <span class="mark">&gt;_</span>
+        ~/mohamed<em>.elsherif</em>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#devsecops">DevSecOps</a></li>
+          <li><a href="../index.html#services">Services</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../articles.html" class="active">Articles</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="../index.html#contact">Let's talk</a>
+      <button class="burger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a class="back-link" href="../articles.html">
+          <svg><use href="#i-arrow-left"/></svg>
+          ~/ all articles
+        </a>
+        <span class="section-eyebrow">// kubernetes · devops · .net</span>
+        <h1 class="page-title">Zero-Downtime .NET Deployments on Kubernetes</h1>
+        <div class="page-meta">
+          <span>Aug 24, 2026</span><span class="dot">•</span>
+          <span>8 min read</span><span class="dot">•</span>
+          <span>Mohamed Elsherif</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-layout">
+      <div class="container">
+        <article class="prose">
+
+          <p>
+            The first time I watched a "seamless" rolling update produce a wall of 502s,
+            I learned the most important lesson about Kubernetes: <strong>a rolling update
+            strategy alone is not a zero-downtime strategy</strong>. The default behavior
+            will happily kill a pod that is mid-request, or route traffic to a pod that
+            hasn't started serving yet. Closing those two gaps is what this article is about.
+          </p>
+
+          <h2><span class="hash">01</span> Why rolling updates fail silently</h2>
+          <p>
+            During a rollout, Kubernetes terminates old pods and starts new ones following
+            your <code>strategy</code>. Two race conditions cause user-visible errors:
+          </p>
+          <ul>
+            <li><strong>Kill before drain:</strong> the pod receives SIGTERM while it still has in-flight requests, and the load balancer still routes new requests to it for a few seconds.</li>
+            <li><strong>Traffic before ready:</strong> the new pod gets endpoints before your app has finished warming up — caches, DB pools, background registrations.</li>
+          </ul>
+          <p>
+            Both are fixable with primitives you already have: <strong>probes</strong> for the
+            second, a <strong>preStop hook</strong> for the first, and <strong>graceful shutdown</strong> in the app to tie it together.
+          </p>
+
+          <h2><span class="hash">02</span> The deployment spec that does the work</h2>
+          <p>
+            This is the manifest pattern I ship for .NET services. The two lines that matter
+            most are <code>maxUnavailable: 0</code> and the <code>preStop</code> sleep — everything else supports them:
+          </p>
+
+          <div class="code-block">
+            <div class="code-head"><span>deployment.yaml</span><span class="lang">yaml</span></div>
+            <pre>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: <span class="nm">6</span>
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: <span class="nm">2</span>          <span class="cm"># add 2 extra pods before removing old ones</span>
+      maxUnavailable: <span class="nm">0</span>    <span class="cm"># never drop below desired capacity</span>
+  template:
+    spec:
+      terminationGracePeriodSeconds: <span class="nm">45</span>
+      containers:
+        - name: api
+          image: registry.example.com/api:<span class="nm">1.42.0</span>
+          readinessProbe:            <span class="cm"># "route traffic to me?"</span>
+            httpGet:
+              path: /health/ready
+              port: <span class="nm">8080</span>
+            periodSeconds: <span class="nm">5</span>
+            failureThreshold: <span class="nm">3</span>
+          livenessProbe:             <span class="cm"># "restart me if I'm wedged?"</span>
+            httpGet:
+              path: /health/live
+              port: <span class="nm">8080</span>
+            periodSeconds: <span class="nm">10</span>
+          lifecycle:
+            preStop:
+              exec:
+                command: [<span class="st">"sleep"</span>, <span class="st">"15"</span>]  <span class="cm"># give LB + kube-proxy time to drain</span></pre>
+          </div>
+
+          <h2><span class="hash">03</span> Liveness vs. readiness — don't mix them up</h2>
+          <p>
+            A readiness probe that fails removes the pod's IP from Service endpoints — new
+            traffic stops arriving, but the container keeps running. A liveness probe that
+            fails <em>restarts</em> the container. That difference dictates what each endpoint checks:
+          </p>
+          <ul>
+            <li><strong><code>/health/live</code></strong> should check almost nothing — a process-level "am I alive". If you wire your database into liveness, a DB blip restarts your entire fleet simultaneously. I've seen it. It's not fun.</li>
+            <li><strong><code>/health/ready</code></strong> should check real dependencies (DB, cache, message broker), because a pod that can't serve should stop receiving traffic.</li>
+          </ul>
+          <blockquote>
+            <p>Rule of thumb: readiness protects users from your pod. Liveness protects your pod from itself.</p>
+          </blockquote>
+
+          <h2><span class="hash">04</span> The preStop hook — the cheapest fix you'll ever ship</h2>
+          <p>
+            When a pod is terminated, Kubernetes removes its endpoint and sends SIGTERM
+            <em>at the same time</em>. Endpoint propagation is asynchronous — the ingress
+            controller may still route to the pod for several seconds after it started
+            shutting down. The <code>sleep 15</code> preStop hook delays SIGTERM until routing
+            has converged, so the app never receives a request after it began closing shop.
+          </p>
+          <p>
+            Fifteen seconds covers most clusters I've run; if you're on a large cluster with
+            slow endpoint propagation, watch your ingress logs and tune it. Keep
+            <code>terminationGracePeriodSeconds</code> comfortably above <code>preStop sleep + your longest expected request</code>.
+          </p>
+
+          <h2><span class="hash">05</span> The .NET side: actually finish in-flight work</h2>
+          <p>
+            With traffic drained, graceful shutdown becomes boring — which is the goal. ASP.NET
+            Core's host already stops the web server (Kestrel) before background services, but
+            the default shutdown timeout is only 5 seconds. For services with slow requests or
+            long-running <code>IHostedService</code> work, raise it explicitly:
+          </p>
+
+          <div class="code-block">
+            <div class="code-head"><span>Program.cs</span><span class="lang">csharp</span></div>
+            <pre>builder.Services.Configure&lt;<span class="fn">HostOptions</span>&gt;(o =&gt;
+    o.ShutdownTimeout = <span class="fn">TimeSpan</span>.FromSeconds(<span class="nm">30</span>));</pre>
+          </div>
+
+          <p>
+            Also make sure in-flight requests aren't cut off mid-write: Kestrel drains active
+            connections during shutdown, and with the preStop sleep absorbing the routing
+            lag, requests that arrived before SIGTERM get to complete. The three pieces —
+            probes, preStop, graceful shutdown — overlap so no request falls through the gaps.
+          </p>
+
+          <h2><span class="hash">06</span> The pre-flight checklist</h2>
+          <ul>
+            <li><code>maxUnavailable: 0</code>, <code>maxSurge ≥ 1</code> on every user-facing deployment.</li>
+            <li>Readiness checks dependencies; liveness checks liveness only.</li>
+            <li><code>preStop: sleep 15</code> (or your measured propagation time) on anything behind a Service or ingress.</li>
+            <li>Shutdown timeout in the app ≥ longest realistic request.</li>
+            <li>Verify with load: run <code>kubectl rollout status</code> against a real traffic generator once, then trust it forever.</li>
+          </ul>
+          <p>
+            After this pattern went in, deploys became a non-event — which is exactly what
+            a deploy should be. If you want to go further, look into readiness gates and
+            pod deletion cost for even tighter control, but for 95% of services, this page
+            is all you need.
+          </p>
+
+          <nav class="article-nav">
+            <a class="prev" href="devsecops-gitlab-pipeline.html">
+              <span class="dir">← Previous</span>
+              <span class="ttl">A Practical DevSecOps Pipeline with Self-Hosted GitLab</span>
+            </a>
+            <a class="next" href="mysql-to-postgresql.html">
+              <span class="dir">Next article →</span>
+              <span class="ttl">Migrating MySQL to PostgreSQL in Production</span>
+            </a>
+          </nav>
+
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono">© <span data-year>2026</span> Mohamed Elsherif — built with plain HTML/CSS/JS, deployed anywhere.</span>
+      <div class="socials">
+        <a href="https://github.com/Elsherif007" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/mhmd-elsherif" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:melsherif695@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+        <a href="../articles.html" aria-label="Articles"><svg><use href="#i-rss"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=4"></script>
+</body>
+</html>
